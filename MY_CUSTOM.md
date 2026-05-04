@@ -14,7 +14,11 @@ felix.s 커밋:
 - `bc1a50f` 2026-05-04 zsh 환경 정비 (pyenv/uv/cargo/Antigravity, asdf 제거, jdk 자동호출 비활성화) ※ Antigravity는 이후 제거
 - `493eae7` 2026-05-04 글로벌 gitignore 보강 (대량 패턴 추가, .env 제외)
 - `8e99094` 2026-05-04 사내 Homebrew mirror 설정 제거
-- (this) MY_CUSTOM.md 인덱스 추가
+- `edfd9cd` 2026-05-04 MY_CUSTOM 인덱스 문서 추가
+- `b28076d` 2026-05-04 Antigravity 제거 후속 (zshrc PATH 라인 정리)
+- `9271d50` 2026-05-04 **Merge upstream/main** (4953269..317ba3a, 1년 5개월치 25 커밋)
+
+**최근 upstream sync**: `9271d50` (2026-05-04, upstream `317ba3a`까지). 다음 sync 시 `git diff 317ba3a...upstream/main`으로 신규분만 확인 가능.
 
 ---
 
@@ -24,11 +28,11 @@ felix.s 커밋:
 
 | 파일 | 커밋 | 변경 | 이유 |
 |---|---|---|---|
-| `zshrc` | `d93109f` + `bc1a50f` | (d93109f) `_load_settings()` glob `*~*.zwc(N-.)` → `*(N-.)` — zwc(컴파일 wordcode) 스킵 로직 제거. (bc1a50f) `pyenv init`, `~/.cargo/env` source 추가 ※ 같은 커밋에 있던 Antigravity PATH는 후속 커밋에서 제거됨 | glob qualifier `~*.zwc`가 본인 환경에서 매칭 실패해 pre/post 스크립트 로드가 깨졌음. 추가분은 Python(pyenv)·Rust(cargo) 환경 |
-| `zsh/configs/keybindings.zsh` | `6ba7f13` | thoughtbot 기본 바인딩 **전부 주석 처리** (`stty -ixon`, `bindkey -v`, `^A/^E/^K/^R/^P/^Y/^N/^Q/^T`, `^F` vi-cmd-mode 등) | thoughtbot 기본 키바인딩이 평소 흐름과 충돌. 필요한 것만 `script/mac/zsh/configs/keybindings`로 분리 |
+| `zshrc` | `d93109f` + `bc1a50f` + `b28076d` + `9271d50` 후처리 | (d93109f) `_load_settings()` glob `*~*.zwc(N-.)` → `*(N-.)` — zwc(컴파일 wordcode) 스킵 로직 제거. (bc1a50f) `pyenv init`, `~/.cargo/env` source 추가. (b28076d) Antigravity bin PATH 두 줄 제거. (9271d50 머지) upstream이 추가한 `${ASDF_DATA_DIR:-$HOME/.asdf}/shims` PATH 라인 **제거**(asdf 미사용 룰). homebrew shellenv 자동 감지(Apple Silicon/Intel)와 `~/.zshrc.local` source는 보존 | glob qualifier `~*.zwc`가 본인 환경에서 매칭 실패해 pre/post 스크립트 로드가 깨졌음. 추가분은 Python(pyenv)·Rust(cargo) 환경. asdf shims는 `zsh/configs/post/path.zsh`와 동일 룰로 일관 제거 |
+| `zsh/configs/keybindings.zsh` | `6ba7f13` (`9271d50`에서 ours 유지) | thoughtbot 기본 바인딩 **전부 주석 처리** (`stty -ixon`, `bindkey -v`, `^A/^E/^K/^R/^P/^Y/^N/^Q/^T`, `^F` vi-cmd-mode 등). upstream이 시도한 "Fix Control-R" 1줄 변경은 ours로 거부 | thoughtbot 기본 키바인딩이 평소 흐름과 충돌. 필요한 것만 `script/mac/zsh/configs/keybindings`로 분리 |
 | `gitignore` | `493eae7` | `.env` 라인 삭제 | `.env`도 프로젝트별로 추적/ignore 결정하려고 — 글로벌 ignore에서 빼는 게 안전 |
 | `git_template/info/exclude` | `493eae7` | thoughtbot 주석만 있던 파일에 대량 ignore 패턴 추가 (이미지 ~30종, 영상 ~20종, 압축/실행파일/DB(orc·parquet·sqlite·mdb 등)/지리데이터(shp·gpkg·kml 등)/로그/IDE 캐시 등) | `git init` 자동 적용 글로벌 ignore. 새 레포마다 `.gitignore` 안 적어도 자주 안 들어가야 할 산출물 차단 |
-| `zsh/configs/post/path.zsh` | `bc1a50f` | ASDF 로딩 블록(`$HOME/.asdf/asdf.sh` 또는 `brew --prefix asdf` 분기) 제거 | asdf 안 씀 — pyenv/nvm/jdk 함수로 대체 |
+| `zsh/configs/post/path.zsh` | `bc1a50f` (`9271d50`에서 ours 유지) | ASDF 로딩 블록(`$HOME/.asdf/asdf.sh` 또는 `brew --prefix asdf` 분기) 제거. upstream이 시도한 asdf 0.16.1 호환 fix는 ours로 거부 | asdf 안 씀 — pyenv/nvm/jdk 함수로 대체 |
 | `zshenv` | `bc1a50f` | `export PATH="/Users/felix.s/.local/bin:$PATH"` 추가 | uv 설치 경로 |
 
 > ⚠️ `git pull upstream main` 전에 위 파일들 충돌 가능성 확인.
