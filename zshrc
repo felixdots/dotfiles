@@ -39,3 +39,14 @@ _load_settings "$HOME/.zsh/configs"
 
 # aliases
 [[ -f ~/.aliases ]] && source ~/.aliases
+
+# pyenv
+export PYENV_ROOT="$HOME/.pyenv"
+[[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
+eval "$(pyenv init -)"
+
+
+# Added by Antigravity
+export PATH="/Users/felix.s/.antigravity/antigravity/bin:$PATH"
+
+. "$HOME/.cargo/env"
