@@ -36,7 +36,6 @@ ehthumbs.db
 Thumbs.db
 
 # IDE related fiels #
-.vscode
 .classpath
 .project
 .settings
@@ -48,3 +47,5 @@ Thumbs.db
 
 # compiled source #
 target/
+
+.claude/
