@@ -11,7 +11,7 @@ felix.s 커밋:
 - `6ba7f13` 2023-12-15 my custom for mac 추가 (대량 추가 + keybindings.zsh 비활성화)
 - `5a0127f` 2023-12-18 gitignore 변경 (gitignore.local 신설 + gitconfig.local에 excludesfile)
 - `ed37cc4` 2023-12-18 스크립트 설치 안내서 수정
-- `bc1a50f` 2026-05-04 zsh 환경 정비 (pyenv/uv/cargo/Antigravity, asdf 제거, jdk 자동호출 비활성화)
+- `bc1a50f` 2026-05-04 zsh 환경 정비 (pyenv/uv/cargo/Antigravity, asdf 제거, jdk 자동호출 비활성화) ※ Antigravity는 이후 제거
 - `493eae7` 2026-05-04 글로벌 gitignore 보강 (대량 패턴 추가, .env 제외)
 - `8e99094` 2026-05-04 사내 Homebrew mirror 설정 제거
 - (this) MY_CUSTOM.md 인덱스 추가
@@ -24,7 +24,7 @@ felix.s 커밋:
 
 | 파일 | 커밋 | 변경 | 이유 |
 |---|---|---|---|
-| `zshrc` | `d93109f` + `bc1a50f` | (d93109f) `_load_settings()` glob `*~*.zwc(N-.)` → `*(N-.)` — zwc(컴파일 wordcode) 스킵 로직 제거. (bc1a50f) `pyenv init`, Antigravity PATH(`~/.antigravity/antigravity/bin`), `~/.cargo/env` source 추가 | glob qualifier `~*.zwc`가 본인 환경에서 매칭 실패해 pre/post 스크립트 로드가 깨졌음. 추가분은 Python(pyenv)·Rust(cargo)·Antigravity IDE 환경 |
+| `zshrc` | `d93109f` + `bc1a50f` | (d93109f) `_load_settings()` glob `*~*.zwc(N-.)` → `*(N-.)` — zwc(컴파일 wordcode) 스킵 로직 제거. (bc1a50f) `pyenv init`, `~/.cargo/env` source 추가 ※ 같은 커밋에 있던 Antigravity PATH는 후속 커밋에서 제거됨 | glob qualifier `~*.zwc`가 본인 환경에서 매칭 실패해 pre/post 스크립트 로드가 깨졌음. 추가분은 Python(pyenv)·Rust(cargo) 환경 |
 | `zsh/configs/keybindings.zsh` | `6ba7f13` | thoughtbot 기본 바인딩 **전부 주석 처리** (`stty -ixon`, `bindkey -v`, `^A/^E/^K/^R/^P/^Y/^N/^Q/^T`, `^F` vi-cmd-mode 등) | thoughtbot 기본 키바인딩이 평소 흐름과 충돌. 필요한 것만 `script/mac/zsh/configs/keybindings`로 분리 |
 | `gitignore` | `493eae7` | `.env` 라인 삭제 | `.env`도 프로젝트별로 추적/ignore 결정하려고 — 글로벌 ignore에서 빼는 게 안전 |
 | `git_template/info/exclude` | `493eae7` | thoughtbot 주석만 있던 파일에 대량 ignore 패턴 추가 (이미지 ~30종, 영상 ~20종, 압축/실행파일/DB(orc·parquet·sqlite·mdb 등)/지리데이터(shp·gpkg·kml 등)/로그/IDE 캐시 등) | `git init` 자동 적용 글로벌 ignore. 새 레포마다 `.gitignore` 안 적어도 자주 안 들어가야 할 산출물 차단 |
